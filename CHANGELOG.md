@@ -2,6 +2,11 @@
 
 All notable changes to the cross-suite interoperability contract and its immutable core validator are documented in this file under [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] - 2026-11-25
+### Added (Additive, Backward-Compatible MINOR Bump)
+- **§4.4 Canonical Tier-A CPU Scanner CLI & JSON Envelope Contract:** Standardizes positional + `--target`/`--root`, `--format json|sarif`, `--json-out`/`--json-output`, `--sarif-out`/`--sarif-output`, fail-closed exit codes (`0` clean, `1` MAJOR, `2` BLOCKER, `3` tool/usage error), and flat top-level JSON envelope (`schema_version`, `suite_id`, `scanner`, `scanner_version`, `evidence_tier`, `exit_code`, `duration_ms`, `files_scanned`, `files_skipped`, `counts`, `findings`).
+- **Live Tier-A Conformance Gate in `ecosystem_core_validator.py` (`v1.3.0`):** Automatically executes every suite's installed `pre_scanner` with both `--target/--json-out` and positional `<target> --format json` to enforce §4.4 mechanically across all current and future suites.
+
 ## [1.2.0] - 2026-11-22
 ### Added (Additive, Backward-Compatible MINOR Bump)
 - **§8.1 Universal Anti-Self-Auditing & Tamper Protection Invariant:** Prohibits Clean-Room auditors from declaring write/edit tools in `allowed-tools` and forbids acting builder agents from silently mutating `validators/`, `evals/`, `rules.yaml`, or audit logs.
